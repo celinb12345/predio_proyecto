@@ -99,7 +99,7 @@ const anio = new Date().getFullYear();
                 </div>
 
                 <Link
-                    :href="autenticado ? '/panel' : '/login'"
+                    :href="autenticado ? route('panel') : route('login')"
                     class="rounded-lg bg-superficie/10 px-4 py-2 text-sm font-semibold ring-1 ring-white/20 hover:bg-superficie/20"
                 >
                     {{ autenticado ? 'Ir al panel' : 'Iniciar sesión' }}
@@ -116,7 +116,7 @@ const anio = new Date().getFullYear();
 
                     <div class="mt-8 flex flex-wrap gap-3">
                         <Link
-                            :href="autenticado ? '/panel' : '/login'"
+                            :href="autenticado ? route('panel') : route('login')"
                             class="rounded-lg bg-[var(--secundario)] px-6 py-3 text-sm font-semibold text-[var(--primario-profundo)] shadow-lg shadow-black/20 hover:bg-[var(--secundario-claro)]"
                         >
                             {{ autenticado ? 'Ir al panel' : 'Solicitar un ambiente' }}
@@ -204,7 +204,7 @@ const anio = new Date().getFullYear();
                     </a>
 
                     <Link
-                        :href="autenticado ? '/panel' : '/login'"
+                        :href="autenticado ? route('panel') : route('login')"
                         class="inline-flex items-center justify-center rounded-lg bg-[var(--secundario)] px-6 py-3 text-sm font-semibold text-[var(--primario-profundo)] hover:bg-[var(--secundario-claro)]"
                     >
                         {{ autenticado ? 'Ir al panel' : 'Iniciar sesión' }}
