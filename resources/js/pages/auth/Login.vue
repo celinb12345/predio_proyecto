@@ -4,6 +4,7 @@ import PreferenciasVisuales from '@/components/PreferenciasVisuales.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { Eye, EyeOff, GraduationCap } from 'lucide-vue-next';
 import { ref } from 'vue';
+import { route } from 'ziggy-js';
 
 defineProps<{
     canResetPassword: boolean;
@@ -19,7 +20,7 @@ const form = useForm({
 const mostrarClave = ref(false);
 
 function ingresar() {
-    form.post('/login', {
+    form.post(route('login'), {
         onFinish: () => form.reset('password'),
     });
 }
