@@ -26,6 +26,8 @@ jobs:
         run: composer install --no-dev --optimize-autoloader --no-interaction
 
       - name: Instalar dependencias JS y compilar
+        env:
+          ASSET_URL: /inf513/grupo02cc/predios/public
         run: |
           npm ci
           npm run build
