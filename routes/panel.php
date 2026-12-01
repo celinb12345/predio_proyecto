@@ -101,11 +101,15 @@ Route::middleware('auth')->group(function () {
         Route::post('/{reserva}/cobrar', [PagoController::class, 'cobrar'])->name('cobrar');
         Route::put('/{reserva}/plan', [PlanCuotasController::class, 'update'])->name('plan.update');
         // Cobro por QR
-Route::post('/panel/pagos/{reserva}/plan-qr', [PagoQrController::class, 'crearPlan'])->name('panel.pagos.plan-qr');
-Route::post('/panel/mis-pagos/{reserva}/plan-qr', [PagoQrController::class, 'crearPlan'])->name('panel.mis-pagos.plan-qr');
-Route::post('/panel/cuotas/{cuota}/qr', [PagoQrController::class, 'generar'])->middleware('throttle:20,1')->name('panel.cuotas.qr.generar');
-Route::get('/panel/cuotas/{cuota}/qr/estado', [PagoQrController::class, 'estado'])->middleware('throttle:60,1')->name('panel.cuotas.qr.estado');
+
+    
     });
+    // Cobro por QR 
+    Route::post('/panel/pagos/{reserva}/plan-qr', [PagoQrController::class, 'crearPlan'])->name('panel.pagos.plan-qr');
+    Route::post('/panel/mis-pagos/{reserva}/plan-qr', [PagoQrController::class, 'crearPlan'])->name('panel.mis-pagos.plan-qr');
+    Route::post('/panel/cuotas/{cuota}/qr', [PagoQrController::class, 'generar'])->middleware('throttle:20,1')->name('panel.cuotas.qr.generar');
+    Route::get('/panel/cuotas/{cuota}/qr/estado', [PagoQrController::class, 'estado'])->middleware('throttle:60,1')->name('panel.cuotas.qr.estado');
+    
            Route::prefix('panel/entrega')->name('panel.entrega.')->group(function () {
         Route::get('/', [EntregaController::class, 'index'])->name('index');
 
