@@ -82,7 +82,7 @@ function alElegirFoto(evento: Event) {
 }
 
 function subirFoto() {
-    formFoto.post(`/panel/predios/${props.predio.id}/galeria`, {
+    formFoto.post(route('panel.predios.galeria.store', props.predio.id), {
         forceFormData: true,
         onSuccess: () => formFoto.reset(),
     });
@@ -90,7 +90,7 @@ function subirFoto() {
 
 function borrarFoto(foto: Foto) {
     if (confirm('¿Eliminar esta foto de la galería?')) {
-        router.delete(`/panel/predios/${props.predio.id}/galeria/${foto.id}`, { preserveScroll: true });
+        router.delete(route('panel.predios.galeria.destroy', [props.predio.id, foto.id]), { preserveScroll: true });
     }
 }
 
@@ -102,7 +102,7 @@ const formEquipo = useForm({
 });
 
 function agregarEquipo() {
-    formEquipo.post(`/panel/predios/${props.predio.id}/inventario`, {
+    formEquipo.post(route('panel.predios.inventario.store', props.predio.id), {
         preserveScroll: true,
         onSuccess: () => formEquipo.reset(),
     });
@@ -117,7 +117,7 @@ function iniciarEdicion(fila: Equipamiento) {
 }
 
 function guardarEdicion(fila: Equipamiento) {
-    router.put(`/panel/predios/${props.predio.id}/inventario/${fila.id}`, edicion.value, {
+    router.put(route('panel.predios.inventario.update', [props.predio.id, fila.id]), edicion.value, {
         preserveScroll: true,
         onSuccess: () => (editandoId.value = null),
     });
@@ -125,7 +125,7 @@ function guardarEdicion(fila: Equipamiento) {
 
 function quitarEquipo(fila: Equipamiento) {
     if (confirm(`¿Quitar ${fila.equipo} de este predio?`)) {
-        router.delete(`/panel/predios/${props.predio.id}/inventario/${fila.id}`, { preserveScroll: true });
+        router.delete(route('panel.predios.inventario.destroy', [props.predio.id, fila.id]), { preserveScroll: true });
     }
 }
 
@@ -139,7 +139,7 @@ const campoTabla =
             <Link :href="route('panel.predios.index')" class="text-sm font-medium text-texto-suave hover:text-[var(--primario)]">
                 ← Volver a predios
             </Link>
-            <Link :href="`/panel/predios/${predio.id}/editar`" :class="formulario.botonSecundario">
+            <Link :href="route('panel.predios.edit', predio.id)" :class="formulario.botonSecundario">
                 Editar datos del predio
             </Link>
         </div>

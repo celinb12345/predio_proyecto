@@ -89,7 +89,7 @@ const clasesEstado: Record<string, string> = {
                             </span>
                         </td>
                         <td class="px-4 py-3 text-right">
-                            <Link :href="`/panel/solicitantes/${fila.id}`" class="font-semibold text-[var(--primario)] hover:underline">
+                            <Link :href="route('panel.solicitantes.show', fila.id)" class="font-semibold text-[var(--primario)] hover:underline">
                                 Ver
                             </Link>
                         </td>

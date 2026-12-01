@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import { formulario } from '@/lib/estilos';
 import { useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
@@ -43,7 +44,7 @@ const formEdicion = useForm({
 const editandoId = ref<number | null>(null);
 
 function guardar() {
-    form.post(`/panel/predios/${props.predioId}/tarifas`, {
+    form.post(route('panel.predios.tarifas.store', props.predioId), {
         preserveScroll: true,
         onSuccess: () => form.reset(),
     });
@@ -58,7 +59,7 @@ function empezarEdicion(fila: Tarifa) {
 }
 
 function guardarEdicion(fila: Tarifa) {
-    formEdicion.put(`/panel/predios/${props.predioId}/tarifas/${fila.id}`, {
+    formEdicion.put(route('panel.predios.tarifas.update', [props.predioId, fila.id]), {
         preserveScroll: true,
         onSuccess: () => {
             editandoId.value = null;

@@ -70,7 +70,7 @@ const formActa = useForm({
 });
 
 function registrarActa() {
-    formActa.post(`/panel/entrega/${props.reserva.id}/acta`, {
+    formActa.post(route('panel.entrega.acta.store', props.reserva.id), {
         preserveScroll: true,
     });
 }
@@ -94,7 +94,7 @@ function registrarDevolucion() {
         return;
     }
 
-    formDevolucion.post(`/panel/entrega/${props.reserva.id}/devolucion`, {
+    formDevolucion.post(route('panel.entrega.devolucion.store', props.reserva.id), {
         preserveScroll: true,
     });
 }
@@ -106,7 +106,7 @@ const formIncidente = useForm({
 });
 
 function agregarIncidente() {
-    formIncidente.post(`/panel/entrega/${props.reserva.id}/incidentes`, {
+    formIncidente.post(route('panel.entrega.incidentes.store', props.reserva.id), {
         preserveScroll: true,
         onSuccess: () => formIncidente.reset('descripcion'),
     });
@@ -119,13 +119,13 @@ const formLimpieza = useForm({
 });
 
 function asignarLimpieza() {
-    formLimpieza.post(`/panel/entrega/${props.reserva.id}/limpieza`, {
+    formLimpieza.post(route('panel.entrega.limpieza.store', props.reserva.id), {
         preserveScroll: true,
     });
 }
 
 function limpiezaRealizada() {
-    router.post(`/panel/entrega/${props.reserva.id}/limpieza/realizada`, {}, {
+    router.post(route('panel.entrega.limpieza.realizada', props.reserva.id), {}, {
         preserveScroll: true,
     });
 }
@@ -136,7 +136,7 @@ const formSancion = useForm({
 });
 
 function registrarSancion() {
-    formSancion.post(`/panel/entrega/${props.reserva.id}/sanciones`, {
+    formSancion.post(route('panel.entrega.sanciones.store', props.reserva.id), {
         preserveScroll: true,
         onSuccess: () => formSancion.reset(),
     });
@@ -149,7 +149,7 @@ function cambiarSancion(id: number, estado: 'cumplida' | 'anulada') {
         return;
     }
 
-    router.post(`/panel/entrega/sanciones/${id}/estado`, { estado }, {
+    router.post(route('panel.entrega.sanciones.estado', id), { estado }, {
         preserveScroll: true,
     });
 }

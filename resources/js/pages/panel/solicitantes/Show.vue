@@ -54,7 +54,7 @@ const formProveido = useForm({
 });
 
 function guardarProveido() {
-    formProveido.post(`/panel/solicitantes/${props.solicitud.id}/proveido`, {
+    formProveido.post(route('panel.solicitantes.proveido.store', props.solicitud.id), {
         preserveScroll: true,
     });
 }
@@ -71,7 +71,7 @@ const formAprobacion = useForm({
 });
 
 function aprobar() {
-    formAprobacion.post(`/panel/solicitantes/${props.solicitud.id}/aprobar`, {
+    formAprobacion.post(route('panel.solicitantes.aprobar', props.solicitud.id), {
         preserveScroll: true,
     });
 }
@@ -81,7 +81,7 @@ function rechazar() {
         return;
     }
 
-    router.post(`/panel/solicitantes/${props.solicitud.id}/rechazar`, {}, {
+    router.post(route('panel.solicitantes.rechazar', props.solicitud.id), {}, {
         preserveScroll: true,
     });
 }
@@ -97,7 +97,7 @@ function alElegirArchivo(evento: Event) {
 }
 
 function subirRespaldo() {
-    formRespaldo.post(`/panel/solicitantes/${props.solicitud.id}/respaldos`, {
+    formRespaldo.post(route('panel.solicitantes.respaldos.store', props.solicitud.id), {
         forceFormData: true,
         onSuccess: () => formRespaldo.reset(),
     });

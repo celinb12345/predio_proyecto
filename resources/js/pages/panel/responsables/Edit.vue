@@ -27,7 +27,7 @@ const form = useForm({
 });
 
 function guardar() {
-    form.put(`/panel/responsables/${props.editando.id}`);
+    form.put(route('panel.responsables.update', props.editando.id));
 }
 </script>
 

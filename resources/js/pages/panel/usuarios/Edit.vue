@@ -42,7 +42,7 @@ function alElegirFoto(evento: Event) {
 function guardar() {
     form
         .transform((datos) => ({ ...datos, _method: 'put' }))
-        .post(`/panel/usuarios/${props.editando.id}`, { forceFormData: true });
+        .post(route('panel.usuarios.update', props.editando.id), { forceFormData: true });
 }
 </script>
 

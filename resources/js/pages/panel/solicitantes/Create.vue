@@ -85,7 +85,7 @@ async function consultarDisponibilidad(fila: Fila): Promise<string | null> {
     });
 
     try {
-        const respuesta = await fetch(`/panel/solicitantes/disponibilidad?${parametros.toString()}`, {
+        const respuesta = await fetch(`${route('panel.solicitantes.disponibilidad')}?${parametros.toString()}`, {
             headers: { Accept: 'application/json' },
         });
 

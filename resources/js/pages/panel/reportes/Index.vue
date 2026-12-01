@@ -34,7 +34,7 @@ function aplicarFiltro() {
 }
 
 const urlImprimir = computed(
-    () => `/panel/reportes/imprimir?desde=${props.filtros.desde}&hasta=${props.filtros.hasta}`,
+    () => `${route('panel.reportes.imprimir')}?desde=${props.filtros.desde}&hasta=${props.filtros.hasta}`,
 );
 
 const tarjetas = computed(() => [

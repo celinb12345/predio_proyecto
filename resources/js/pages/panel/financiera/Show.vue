@@ -34,7 +34,7 @@ function liberar() {
         return;
     }
 
-    formLiberar.post(`/panel/financiera/${props.fila.id}/liberar`);
+    formLiberar.post(route('panel.financiera.liberar', props.fila.id));
 }
 
 const formReprogramar = useForm({
@@ -45,7 +45,7 @@ const formReprogramar = useForm({
 });
 
 function reprogramar() {
-    formReprogramar.post(`/panel/financiera/${props.fila.id}/reprogramar`);
+    formReprogramar.post(route('panel.financiera.reprogramar', props.fila.id));
 }
 </script>
 

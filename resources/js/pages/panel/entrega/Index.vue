@@ -69,7 +69,7 @@ function registrarPersonal() {
 }
 
 function cambiarActivo(id: number) {
-    router.post(`/panel/entrega/personal/${id}/activo`, {}, { preserveScroll: true });
+    router.post(route('panel.entrega.personal.activo', id), {}, { preserveScroll: true });
 }
 </script>
 
@@ -170,7 +170,7 @@ function cambiarActivo(id: number) {
                             </td>
                             <td class="px-4 py-3">{{ fila.situacion }}</td>
                             <td class="px-4 py-3 text-right">
-                                <Link :href="`/panel/entrega/${fila.id}`" class="font-semibold text-[var(--primario)] hover:underline">
+                                <Link :href="route('panel.entrega.show', fila.id)" class="font-semibold text-[var(--primario)] hover:underline">
                                     Gestionar
                                 </Link>
                             </td>

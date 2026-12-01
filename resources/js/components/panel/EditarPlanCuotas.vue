@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { route } from 'ziggy-js';
 import { formulario } from '@/lib/estilos';
 import { useForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
@@ -111,7 +112,7 @@ function cancelar(): void {
 }
 
 function guardar(): void {
-    form.put(`/panel/pagos/${props.reservaId}/plan`, {
+    form.put(route('panel.pagos.plan.update', props.reservaId), {
         preserveScroll: true,
         onSuccess: () => {
             abierto.value = false;

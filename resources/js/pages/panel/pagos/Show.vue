@@ -83,7 +83,7 @@ function cobrar(cuotaId: number) {
     }
 
     formCobro.cuota_id = cuotaId;
-    formCobro.post(`/panel/pagos/${props.reserva.id}/cobrar`, {
+    formCobro.post(route('panel.pagos.cobrar', props.reserva.id), {
         forceFormData: true,
         preserveScroll: true,
         onSuccess: () => formCobro.reset('nro_comprobante', 'comprobante'),

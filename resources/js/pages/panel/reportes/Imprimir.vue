@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { route } from 'ziggy-js';
 import {
     bs,
     coloresTema,
@@ -25,7 +26,7 @@ const props = defineProps<{
 // Colores para papel: fondo blanco y texto oscuro, sin importar el tema
 const colores: Colores = { ...coloresTema(), texto: '#111827', rejilla: '#d1d5db' };
 
-const volver = `/panel/reportes?desde=${props.filtros.desde}&hasta=${props.filtros.hasta}`;
+const volver = `${route('panel.reportes.index')}?desde=${props.filtros.desde}&hasta=${props.filtros.hasta}`;
 
 const datosIngresos = {
     labels: props.ingresosMensuales.map((i) => etiquetaMes(i.mes)),

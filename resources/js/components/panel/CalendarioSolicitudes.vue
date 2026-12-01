@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { route } from 'ziggy-js';
 import { CalendarDays, ChevronLeft, ChevronRight, X } from 'lucide-vue-next';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
@@ -205,7 +206,7 @@ async function cargarMes(): Promise<void> {
     error.value = '';
 
     try {
-        const respuesta = await fetch(`/panel/solicitantes/calendario?mes=${claveMes.value}`, {
+        const respuesta = await fetch(`${route('panel.solicitantes.calendario')}?mes=${claveMes.value}`, {
             headers: { Accept: 'application/json' },
             credentials: 'same-origin',
         });

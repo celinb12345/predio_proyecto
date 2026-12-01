@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { formulario } from '@/lib/estilos';
 import { Link, useForm } from '@inertiajs/vue3';
@@ -43,14 +44,14 @@ const avisoEstado = computed(
 );
 
 function guardar() {
-    form.put(`/panel/predios/${props.editando.id}`);
+    form.put(route('panel.predios.update', props.editando.id));
 }
 </script>
 
 <template>
     <PanelLayout titulo="Editar predio" :usuario="usuario">
         <div class="mb-6">
-            <Link :href="`/panel/predios/${editando.id}`" class="text-sm font-medium text-texto-suave hover:text-[var(--primario)]">
+            <Link :href="route('panel.predios.show', editando.id)" class="text-sm font-medium text-texto-suave hover:text-[var(--primario)]">
                 ← Volver a la ficha del predio
             </Link>
         </div>
@@ -119,7 +120,7 @@ function guardar() {
             </div>
 
             <div class="flex flex-col-reverse gap-3 border-t border-borde pt-6 sm:col-span-2 sm:flex-row sm:justify-end">
-                <Link :href="`/panel/predios/${editando.id}`" :class="formulario.botonSecundario">Cancelar</Link>
+                <Link :href="route('panel.predios.show', editando.id)" :class="formulario.botonSecundario">Cancelar</Link>
                 <button type="submit" :disabled="form.processing" :class="formulario.botonPrimario">
                     {{ form.processing ? 'Guardando…' : 'Guardar cambios' }}
                 </button>

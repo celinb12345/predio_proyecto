@@ -110,7 +110,7 @@ function situacion(d: Deuda): { texto: string; clases: string } {
                             </span>
                         </td>
                         <td class="px-4 py-3 text-right">
-                            <Link :href="`/panel/pagos/${d.reserva_id}`" class="font-semibold text-[var(--primario)] hover:underline">
+                            <Link :href="route('panel.pagos.show', d.reserva_id)" class="font-semibold text-[var(--primario)] hover:underline">
                                 Ver
                             </Link>
                         </td>

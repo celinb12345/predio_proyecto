@@ -104,13 +104,13 @@ const campoBuscar =
                             <td class="px-5 py-4">
                                 <div class="flex justify-end gap-5">
                                     <Link
-                                        :href="`/panel/predios/${fila.id}`"
+                                        :href="route('panel.predios.show', fila.id)"
                                         class="font-semibold text-[var(--primario)] hover:underline"
                                     >
                                         Ficha
                                     </Link>
                                     <Link
-                                        :href="`/panel/predios/${fila.id}/editar`"
+                                        :href="route('panel.predios.edit', fila.id)"
                                         class="font-semibold text-texto-suave hover:underline"
                                     >
                                         Editar

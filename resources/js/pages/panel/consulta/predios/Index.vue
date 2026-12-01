@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { Link } from '@inertiajs/vue3';
 
@@ -49,7 +50,7 @@ const clasesEstado: Record<string, string> = {
         <ul v-if="predios.data.length" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <li v-for="p in predios.data" :key="p.id">
                 <Link
-                    :href="`/panel/consulta/predios/${p.id}`"
+                    :href="route('panel.consulta.predios.show', p.id)"
                     class="flex h-full flex-col overflow-hidden rounded-xl bg-superficie text-texto ring-1 ring-borde hover:ring-[var(--primario)]"
                 >
                     <img

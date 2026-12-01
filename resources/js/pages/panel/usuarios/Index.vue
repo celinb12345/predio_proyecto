@@ -100,7 +100,7 @@ function buscarUsuarios() {
                         <td class="px-4 py-3 text-texto-suave">{{ fila.ultimo_acceso ?? 'Nunca' }}</td>
                         <td class="px-4 py-3 text-right">
                             <Link
-                                :href="`/panel/usuarios/${fila.id}/editar`"
+                                :href="route('panel.usuarios.edit', fila.id)"
                                 class="font-semibold text-[var(--primario)] hover:underline"
                             >
                                 Editar

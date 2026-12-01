@@ -84,7 +84,7 @@ function eliminar(id: number) {
         return;
     }
 
-    router.delete(`/panel/mantenimiento/${id}`, { preserveScroll: true });
+    router.delete(route('panel.mantenimiento.destroy', id), { preserveScroll: true });
 }
 
 function rango(m: { fecha: string; fecha_fin: string }): string {

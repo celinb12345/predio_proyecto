@@ -130,7 +130,7 @@ function alternar(clave: string): void {
                                     </span>
                                 </td>
                                 <td class="px-4 py-3 text-right">
-                                    <Link :href="`/panel/financiera/${fila.id}`" class="font-semibold text-[var(--primario)] hover:underline">
+                                    <Link :href="route('panel.financiera.show', fila.id)" class="font-semibold text-[var(--primario)] hover:underline">
                                         Gestionar
                                     </Link>
                                 </td>

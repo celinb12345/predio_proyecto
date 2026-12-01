@@ -58,7 +58,7 @@ defineProps<{
                         </td>
                         <td class="px-4 py-3 text-right">
                             <Link
-                                :href="`/panel/responsables/${fila.id}/editar`"
+                                :href="route('panel.responsables.edit', fila.id)"
                                 class="font-semibold text-[var(--primario)] hover:underline"
                             >
                                 Editar

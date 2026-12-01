@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PagoQr from '@/components/panel/PagoQr.vue';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { router, useForm } from '@inertiajs/vue3';
@@ -78,7 +79,7 @@ function formaPago(valor: string | null): string {
 
 function crearPlan(reservaId: number, forma: string) {
     formPlan.forma_pago = forma;
-    formPlan.post(`/panel/mis-pagos/${reservaId}/plan-qr`, {
+    formPlan.post(route('panel.pagos.panel.mis-pagos.plan-qr', reservaId), {
         preserveScroll: true,
     });
 }
