@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { Link, router, useForm } from '@inertiajs/vue3';
 import { watch } from 'vue';
@@ -72,7 +73,7 @@ watch(
 );
 
 function registrar() {
-    form.post('/panel/mantenimiento', {
+    form.post(route('panel.mantenimiento.store'), {
         preserveScroll: true,
         onSuccess: () => form.reset('descripcion', 'costo'),
     });

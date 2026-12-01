@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { Link, router, useForm } from '@inertiajs/vue3';
 import { watch } from 'vue';
@@ -156,7 +157,7 @@ function cambiarSancion(id: number, estado: 'cumplida' | 'anulada') {
 
 <template>
     <PanelLayout :titulo="`Entrega de ${reserva.referencia}`" :usuario="usuario">
-        <Link href="/panel/entrega" class="mb-6 inline-block text-sm font-semibold text-[var(--primario)] hover:underline">
+        <Link :href="route('panel.entrega.index')" class="mb-6 inline-block text-sm font-semibold text-[var(--primario)] hover:underline">
             ← Volver a entrega y recepción
         </Link>
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { Link } from '@inertiajs/vue3';
 
@@ -55,7 +56,7 @@ function situacion(d: Deuda): { texto: string; clases: string } {
 <template>
     <PanelLayout titulo="Deudores" :usuario="usuario">
         <div class="mb-6">
-            <Link href="/panel/pagos" class="text-sm font-medium text-texto-suave hover:text-[var(--primario)]">
+            <Link :href="route('panel.pagos.index')" class="text-sm font-medium text-texto-suave hover:text-[var(--primario)]">
                 ← Volver a gestión de pagos
             </Link>
         </div>

@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { Link, useForm } from '@inertiajs/vue3';
 
@@ -50,7 +51,7 @@ function reprogramar() {
 
 <template>
     <PanelLayout :titulo="`Fecha de ${fila.referencia}`" :usuario="usuario">
-        <Link href="/panel/financiera" class="mb-6 inline-block text-sm font-semibold text-[var(--primario)] hover:underline">
+        <Link :href="route('panel.financiera.index')" class="mb-6 inline-block text-sm font-semibold text-[var(--primario)] hover:underline">
             ← Volver a liberación de fechas
         </Link>
 

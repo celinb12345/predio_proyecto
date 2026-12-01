@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import AlertaDeudores from '@/components/panel/AlertaDeudores.vue';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { formulario } from '@/lib/estilos';
@@ -52,7 +53,7 @@ defineProps<{
         <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
             <p class="text-sm text-texto-suave">Reservas con préstamo cobrado y el estado de sus pagos.</p>
 
-            <Link v-if="puedeVerDeudores" href="/panel/pagos/deudores" :class="formulario.botonPrimario">
+            <Link v-if="puedeVerDeudores" :href="route('panel.pagos.deudores')" :class="formulario.botonPrimario">
                 Deudores
             </Link>
         </div>

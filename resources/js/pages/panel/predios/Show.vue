@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import TarifarioPredio from '@/components/panel/TarifarioPredio.vue';
 import { formulario } from '@/lib/estilos';
@@ -135,7 +136,7 @@ const campoTabla =
 <template>
     <PanelLayout :titulo="predio.nombre" :usuario="usuario">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <Link href="/panel/predios" class="text-sm font-medium text-texto-suave hover:text-[var(--primario)]">
+            <Link :href="route('panel.predios.index')" class="text-sm font-medium text-texto-suave hover:text-[var(--primario)]">
                 ← Volver a predios
             </Link>
             <Link :href="`/panel/predios/${predio.id}/editar`" :class="formulario.botonSecundario">

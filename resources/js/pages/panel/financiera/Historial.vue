@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { formulario } from '@/lib/estilos';
 import { Link } from '@inertiajs/vue3';
@@ -64,7 +65,7 @@ const clasesTipo: Record<string, string> = {
 
 <template>
     <PanelLayout titulo="Historial de movimientos" :usuario="usuario">
-        <Link href="/panel/financiera" class="mb-6 inline-block text-sm font-semibold text-[var(--primario)] hover:underline">
+        <Link :href="route('panel.financiera.index')" class="mb-6 inline-block text-sm font-semibold text-[var(--primario)] hover:underline">
             ← Volver a liberación de fechas
         </Link>
 

@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { formulario } from '@/lib/estilos';
 import { Link, useForm } from '@inertiajs/vue3';
@@ -32,14 +33,14 @@ function alElegirFoto(evento: Event) {
 }
 
 function guardar() {
-    form.post('/panel/usuarios', { forceFormData: true });
+    form.post(route('panel.usuarios.store'), { forceFormData: true });
 }
 </script>
 
 <template>
     <PanelLayout titulo="Nuevo usuario" :usuario="usuario">
         <div class="mb-6">
-            <Link href="/panel/usuarios" class="text-sm font-medium text-texto-suave hover:text-[var(--primario)]">
+            <Link :href="route('panel.usuarios.index')" class="text-sm font-medium text-texto-suave hover:text-[var(--primario)]">
                 ← Volver a usuarios
             </Link>
         </div>
@@ -160,7 +161,7 @@ function guardar() {
 
             <!-- Acciones -->
             <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end xl:col-span-3">
-                <Link href="/panel/usuarios" :class="formulario.botonSecundario">Cancelar</Link>
+                <Link :href="route('panel.usuarios.index')" :class="formulario.botonSecundario">Cancelar</Link>
                 <button type="submit" :disabled="form.processing" :class="formulario.botonPrimario">
                     {{ form.processing ? 'Guardando…' : 'Guardar usuario' }}
                 </button>

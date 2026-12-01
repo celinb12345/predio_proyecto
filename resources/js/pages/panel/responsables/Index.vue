@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { Link } from '@inertiajs/vue3';
 
@@ -20,11 +21,11 @@ defineProps<{
 <template>
     <PanelLayout titulo="Responsables de predios" :usuario="usuario">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <Link href="/panel/predios" class="text-sm font-semibold text-[var(--primario)] hover:underline">
+            <Link :href="route('panel.predios.index')" class="text-sm font-semibold text-[var(--primario)] hover:underline">
                 ← Volver a predios
             </Link>
             <Link
-                href="/panel/responsables/crear"
+                :href="route('panel.responsables.create')"
                 class="rounded-lg bg-[var(--secundario)] px-4 py-2 text-sm font-semibold text-[var(--primario)]"
             >
                 Nuevo responsable

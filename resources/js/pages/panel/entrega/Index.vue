@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { Link, router, useForm } from '@inertiajs/vue3';
 
@@ -61,7 +62,7 @@ const formPersonal = useForm({
 });
 
 function registrarPersonal() {
-    formPersonal.post('/panel/entrega/personal', {
+    formPersonal.post(route('panel.entrega.personal.store'), {
         preserveScroll: true,
         onSuccess: () => formPersonal.reset(),
     });

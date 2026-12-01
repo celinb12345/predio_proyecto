@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { Link, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
@@ -34,7 +35,7 @@ const props = defineProps<{
 const buscar = ref(props.filtros.buscar);
 
 function buscarUsuarios() {
-    router.get('/panel/usuarios', { buscar: buscar.value }, { preserveState: true, replace: true });
+    router.get(route('panel.usuarios.index'), { buscar: buscar.value }, { preserveState: true, replace: true });
 }
 </script>
 
@@ -54,7 +55,7 @@ function buscarUsuarios() {
             </form>
 
             <Link
-                href="/panel/usuarios/crear"
+                :href="route('panel.usuarios.create')"
                 class="rounded-lg bg-[var(--secundario)] px-4 py-2 text-sm font-semibold text-[var(--primario)]"
             >
                 Nuevo usuario

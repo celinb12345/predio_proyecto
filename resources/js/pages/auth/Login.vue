@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import CargaPagina from '@/components/CargaPagina.vue';
 import PreferenciasVisuales from '@/components/PreferenciasVisuales.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
@@ -116,7 +116,7 @@ const campo =
                             <label for="password" class="block text-sm font-medium text-texto-suave">Contraseña</label>
                             <Link
                                 v-if="canResetPassword"
-                                href="/forgot-password"
+                                :href="route('password.request')"
                                 class="text-sm font-medium text-[var(--primario)] hover:underline"
                             >
                                 ¿Olvidaste tu contraseña?

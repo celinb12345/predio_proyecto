@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { formulario } from '@/lib/estilos';
 import { Link, useForm } from '@inertiajs/vue3';
@@ -26,14 +27,14 @@ const form = useForm({
 });
 
 function guardar() {
-    form.post('/panel/predios');
+    form.post(route('panel.predios.store'));
 }
 </script>
 
 <template>
     <PanelLayout titulo="Nuevo predio" :usuario="usuario">
         <div class="mb-6">
-            <Link href="/panel/predios" class="text-sm font-medium text-texto-suave hover:text-[var(--primario)]">
+            <Link :href="route('panel.predios.index')" class="text-sm font-medium text-texto-suave hover:text-[var(--primario)]">
                 ← Volver a predios
             </Link>
         </div>
@@ -43,7 +44,7 @@ function guardar() {
             class="mb-6 max-w-3xl rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200"
         >
             Primero registra un responsable en
-            <Link href="/panel/responsables/crear" class="font-semibold text-[var(--primario)] hover:underline">Responsables</Link>.
+            <Link :href="route('panel.responsables.create')" class="font-semibold text-[var(--primario)] hover:underline">Responsables</Link>.
         </div>
 
         <form :class="[formulario.tarjeta, 'grid max-w-3xl gap-5 sm:grid-cols-2']" @submit.prevent="guardar">
@@ -118,7 +119,7 @@ function guardar() {
             </div>
 
             <div class="flex flex-col-reverse gap-3 border-t border-borde pt-6 sm:col-span-2 sm:flex-row sm:justify-end">
-                <Link href="/panel/predios" :class="formulario.botonSecundario">Cancelar</Link>
+                <Link :href="route('panel.predios.index')" :class="formulario.botonSecundario">Cancelar</Link>
                 <button type="submit" :disabled="form.processing" :class="formulario.botonPrimario">
                     {{ form.processing ? 'Guardando…' : 'Guardar predio' }}
                 </button>

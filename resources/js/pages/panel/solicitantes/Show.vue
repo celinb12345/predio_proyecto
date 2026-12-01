@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { Link, router, useForm } from '@inertiajs/vue3';
 import { computed } from 'vue';
@@ -106,7 +107,7 @@ function subirRespaldo() {
 <template>
     <PanelLayout :titulo="`Solicitud ${solicitud.referencia}`" :usuario="usuario">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <Link href="/panel/solicitantes" class="text-sm font-semibold text-[var(--primario)] hover:underline">
+            <Link :href="route('panel.solicitantes.index')" class="text-sm font-semibold text-[var(--primario)] hover:underline">
                 ← Volver a solicitudes
             </Link>
             <span class="rounded-full bg-[var(--secundario)] px-3 py-1 text-sm font-semibold text-[var(--primario)]">

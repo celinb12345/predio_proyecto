@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import EditarPlanCuotas from '@/components/panel/EditarPlanCuotas.vue';
 import PagoQr from '@/components/panel/PagoQr.vue';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
@@ -103,7 +104,7 @@ function alPagarQr() {
 
 <template>
     <PanelLayout :titulo="`Pagos de ${reserva.referencia}`" :usuario="usuario">
-        <Link href="/panel/pagos" class="mb-6 inline-block text-sm font-semibold text-[var(--primario)] hover:underline">
+        <Link :href="route('panel.pagos.index')" class="mb-6 inline-block text-sm font-semibold text-[var(--primario)] hover:underline">
             ← Volver a gestión de pagos
         </Link>
 

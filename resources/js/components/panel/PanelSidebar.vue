@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { route } from 'ziggy-js';
 import { Link, usePage } from '@inertiajs/vue3';
 import {
     BarChart3,
@@ -110,7 +111,7 @@ const esActivo = (href: string) => pagina.url.startsWith(href);
 
         <div class="p-3">
             <Link
-                href="/logout"
+                :href="route('logout')"
                 method="post"
                 as="button"
                 :class="[

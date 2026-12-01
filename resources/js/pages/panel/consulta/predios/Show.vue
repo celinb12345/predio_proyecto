@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { Link } from '@inertiajs/vue3';
 
@@ -40,7 +41,7 @@ const etiquetasTipoFoto: Record<string, string> = {
 
 <template>
     <PanelLayout :titulo="predio.nombre" :usuario="usuario">
-        <Link href="/panel/consulta/predios" class="mb-6 inline-block text-sm font-semibold text-[var(--primario)] hover:underline">
+        <Link :href="route('panel.consulta.predios.index')" class="mb-6 inline-block text-sm font-semibold text-[var(--primario)] hover:underline">
             ← Volver a predios
         </Link>
 
@@ -155,7 +156,7 @@ const etiquetasTipoFoto: Record<string, string> = {
 
         <div v-if="predio.estado === 'disponible'">
             <Link
-                href="/panel/solicitantes/crear"
+                :href="route('panel.solicitantes.create')"
                 class="inline-block w-full rounded-lg bg-[var(--primario)] px-5 py-2.5 text-center text-sm font-semibold text-white sm:w-auto"
             >
                 Solicitar este predio

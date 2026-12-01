@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { formulario } from '@/lib/estilos';
 import { Link } from '@inertiajs/vue3';
@@ -56,7 +57,7 @@ function alternar(clave: string): void {
             <p class="max-w-2xl text-sm text-texto-suave">
                 Reservas activas agrupadas por tipo de persona, en orden de jerarquía. Al liberar una fecha, el horario queda disponible para otras solicitudes.
             </p>
-            <Link href="/panel/financiera/historial" :class="formulario.botonSecundario">
+            <Link :href="route('panel.financiera.historial')" :class="formulario.botonSecundario">
                 <History class="h-4 w-4" />
                 Historial de movimientos
             </Link>
@@ -71,7 +72,7 @@ function alternar(clave: string): void {
                 <span class="font-semibold">{{ filtro.predio ?? 'Todos los predios' }}</span>
                 <span v-if="filtro.desde"> · del {{ filtro.desde }} al {{ filtro.hasta }}</span>
             </p>
-            <Link href="/panel/financiera" class="font-semibold text-[var(--primario)] hover:underline">
+            <Link :href="route('panel.financiera.index')" class="font-semibold text-[var(--primario)] hover:underline">
                 Quitar filtro
             </Link>
         </div>

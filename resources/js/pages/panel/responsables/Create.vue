@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { Link, useForm } from '@inertiajs/vue3';
 
@@ -17,13 +18,13 @@ const form = useForm({
 });
 
 function guardar() {
-    form.post('/panel/responsables');
+    form.post(route('panel.responsables.store'));
 }
 </script>
 
 <template>
     <PanelLayout titulo="Nuevo responsable" :usuario="usuario">
-        <Link href="/panel/responsables" class="mb-6 inline-block text-sm font-semibold text-[var(--primario)] hover:underline">
+        <Link :href="route('panel.responsables.index')" class="mb-6 inline-block text-sm font-semibold text-[var(--primario)] hover:underline">
             ← Volver a responsables
         </Link>
 
@@ -60,7 +61,7 @@ function guardar() {
                 >
                     Guardar responsable
                 </button>
-                <Link href="/panel/responsables" class="rounded-lg px-5 py-2.5 text-sm font-semibold text-texto-suave ring-1 ring-borde hover:bg-fondo">
+                <Link :href="route('panel.responsables.index')" class="rounded-lg px-5 py-2.5 text-sm font-semibold text-texto-suave ring-1 ring-borde hover:bg-fondo">
                     Cancelar
                 </Link>
             </div>

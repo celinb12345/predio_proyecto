@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import AlertaVencimientos from '@/components/panel/AlertaVencimientos.vue';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { formulario } from '@/lib/estilos';
@@ -36,7 +37,7 @@ const props = defineProps<{
 const buscar = ref(props.filtros.buscar);
 
 function buscarPredios() {
-    router.get('/panel/predios', { buscar: buscar.value }, { preserveState: true, replace: true });
+    router.get(route('panel.predios.index'), { buscar: buscar.value }, { preserveState: true, replace: true });
 }
 
 const etiquetasEstado: Record<string, string> = {
@@ -66,8 +67,8 @@ const campoBuscar =
             </form>
 
             <div class="flex gap-2">
-                <Link href="/panel/responsables" :class="formulario.botonSecundario">Responsables</Link>
-                <Link href="/panel/predios/crear" :class="formulario.botonPrimario">Nuevo predio</Link>
+                <Link :href="route('panel.responsables.index')" :class="formulario.botonSecundario">Responsables</Link>
+                <Link :href="route('panel.predios.create')" :class="formulario.botonPrimario">Nuevo predio</Link>
             </div>
         </div>
 

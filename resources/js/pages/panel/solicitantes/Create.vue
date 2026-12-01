@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { Link, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
@@ -152,13 +153,13 @@ function quitarFila(indice: number) {
 }
 
 function guardar() {
-    form.post('/panel/solicitantes');
+    form.post(route('panel.solicitantes.store'));
 }
 </script>
 
 <template>
     <PanelLayout titulo="Nueva solicitud de préstamo" :usuario="usuario">
-        <Link href="/panel/solicitantes" class="mb-6 inline-block text-sm font-semibold text-[var(--primario)] hover:underline">
+        <Link :href="route('panel.solicitantes.index')" class="mb-6 inline-block text-sm font-semibold text-[var(--primario)] hover:underline">
             ← Volver a solicitudes
         </Link>
 
@@ -288,7 +289,7 @@ function guardar() {
                 >
                     Enviar solicitud
                 </button>
-                <Link href="/panel/solicitantes" class="rounded-lg px-5 py-2.5 text-sm font-semibold text-texto-suave ring-1 ring-borde hover:bg-fondo">
+                <Link :href="route('panel.solicitantes.index')" class="rounded-lg px-5 py-2.5 text-sm font-semibold text-texto-suave ring-1 ring-borde hover:bg-fondo">
                     Cancelar
                 </Link>
             </div>

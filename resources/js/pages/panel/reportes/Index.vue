@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { bs, etiquetaMes, opcionesBarras, opcionesDona, usarColores } from '@/lib/reportes';
 import { router } from '@inertiajs/vue3';
@@ -26,7 +27,7 @@ const hasta = ref(props.filtros.hasta);
 
 function aplicarFiltro() {
     router.get(
-        '/panel/reportes',
+        route('panel.reportes.index'),
         { desde: desde.value, hasta: hasta.value },
         { preserveState: true, preserveScroll: true, replace: true },
     );

@@ -1,4 +1,5 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
+import { route } from 'ziggy-js';
 import CalendarioSolicitudes from '@/components/panel/CalendarioSolicitudes.vue';
 import PanelLayout from '@/components/panel/PanelLayout.vue';
 import { Link } from '@inertiajs/vue3';
@@ -56,7 +57,7 @@ const clasesEstado: Record<string, string> = {
 
                 <Link
                     v-if="puedeSolicitar"
-                    href="/panel/solicitantes/crear"
+                    :href="route('panel.solicitantes.create')"
                     class="rounded-lg bg-[var(--secundario)] px-4 py-2 text-sm font-semibold text-[var(--primario)]"
                 >
                     Nueva solicitud

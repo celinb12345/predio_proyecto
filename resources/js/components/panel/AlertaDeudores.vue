@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { route } from 'ziggy-js';
 import { Link } from '@inertiajs/vue3';
 import { TriangleAlert, X } from 'lucide-vue-next';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
@@ -79,7 +80,7 @@ function textoDias(dias: number): string {
                             {{ textoDias(a.dias) }} ({{ formatearFecha(a.vence) }}) · Bs {{ a.monto.toFixed(2) }}
                         </li>
                     </ul>
-                    <Link href="/panel/pagos/deudores" class="mt-3 inline-block text-sm font-semibold text-[var(--primario)] hover:underline">
+                    <Link :href="route('panel.pagos.deudores')" class="mt-3 inline-block text-sm font-semibold text-[var(--primario)] hover:underline">
                         Ver deudores
                     </Link>
                 </div>
