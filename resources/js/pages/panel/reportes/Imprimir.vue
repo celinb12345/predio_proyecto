@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { route } from 'ziggy-js';
+const logoUrl = route('panel').replace(/\/panel$/, '') + '/img/fich.png';
 import {
     bs,
     coloresTema,
@@ -160,7 +161,7 @@ function imprimir() {
 
             <!-- Encabezado institucional -->
             <header class="flex items-center gap-4 border-b-2 pb-4" :style="{ borderColor: colores.primario }">
-                <img src="/img/fich.png" alt="Logo de la FICH UAGRM" class="h-16 w-auto" />
+                <img :src="logoUrl" alt="Logo de la FICH UAGRM" class="h-16 w-auto" />
                 <div class="min-w-0 flex-1">
                     <p class="text-[10px] font-semibold uppercase tracking-wider text-gray-500">
                         Universidad Autónoma Gabriel René Moreno
